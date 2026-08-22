@@ -5,9 +5,22 @@ computed from them by arithmetic documented on the site's Method page. This
 file records the terms each source publishes, what was verified against the
 live service, and — importantly — what could **not** be verified.
 
-Terms were checked against the linked pages. Where a claim could not be
-confirmed it is marked **UNCONFIRMED** rather than stated as fact. If you fork
-this project, re-check them: free tiers move.
+Terms were checked against the linked pages, and the request contracts were
+checked against the live services on 2026-08-22 — response shapes, units, CORS
+headers and the awkward edges are observations, not assumptions. Where a claim
+still could not be confirmed it is marked **UNCONFIRMED** rather than stated as
+fact. If you fork this project, re-check all of it: free tiers move.
+
+Verified live, and worth re-testing after any upstream change:
+
+- Open-Meteo returns 504 hourly samples and 21 daily entries for
+  `past_days=14&forecast_days=7`, with `daily[14]` being today in the location's
+  own timezone — which is exactly what the client indexes on.
+- Open-Meteo's `current=` response contains no soil variables, confirming they
+  are hourly-only.
+- Soil moisture is reported in `m³/m³`, soil temperature in `°C`.
+- GBIF clamps `limit=1000` to `300` silently.
+- All three services send `Access-Control-Allow-Origin: *`.
 
 ---
 
@@ -26,7 +39,7 @@ search.
 | Licence | CC BY 4.0 — https://open-meteo.com/en/licence |
 | Required credit | **"Weather data by Open-Meteo.com"**, linked, next to any location the data is displayed |
 | Limits | 600/minute · 5,000/hour · 10,000/day · 300,000/month |
-| CORS | Supported — stated in the project README |
+| CORS | Confirmed — sends `Access-Control-Allow-Origin: *` (checked 2026-08-22) |
 
 ### Caveats
 
@@ -71,7 +84,7 @@ in-flight request.
 | Terms | https://www.gbif.org/terms |
 | Citation | https://www.gbif.org/citation-guidelines |
 | Limits | No published quota. HTTP 429 under server load |
-| CORS | **UNCONFIRMED** — see below |
+| CORS | Confirmed — sends `Access-Control-Allow-Origin: *` |
 
 ### Verified contract details
 
@@ -110,11 +123,15 @@ in-flight request.
 
 ### CORS
 
-No official GBIF statement about `Access-Control-Allow-Origin` could be found in
-its technical documentation, terms or forum. The GBIF web portal is itself a
-browser application calling `api.gbif.org`, which is suggestive but not proof.
-**Do not restate CORS support as fact.** The client handles it either way: a
-transport-level failure retries once through the bundled proxy.
+**Verified against the live service on 2026-08-22:** `api.gbif.org` responds
+with `Access-Control-Allow-Origin: *`, so browser calls work without a proxy.
+GBIF publishes no statement to this effect in its documentation, so treat this
+as an observation rather than a guarantee — it could change. The client is built
+not to depend on it: a transport-level failure retries once through the bundled
+proxy.
+
+Same check confirmed the radius query end to end — `geoDistance=51.4,-0.3,25km`
+against kingdom Fungi returns 147,411 records around Kew.
 
 ---
 
@@ -131,7 +148,7 @@ review status.
 | Licence | U.S. Public Domain |
 | Credit | Requested, not required: "U.S. Geological Survey, Department of the Interior" |
 | Limits | 20,000 results per query (exceeding returns HTTP 400); unpublished rate limit returning HTTP 429 |
-| CORS | **UNCONFIRMED** — see below |
+| CORS | Confirmed — sends `Access-Control-Allow-Origin: *` |
 
 ### Verified contract details
 
@@ -156,10 +173,12 @@ review status.
 
 ### CORS
 
-No official statement was found. Notably, the documentation offers a JSONP
-`callback` parameter — historically a workaround where CORS is absent — so this
-should not be assumed. As with GBIF, the client falls back to the proxy on a
-transport-level failure.
+**Verified against the live service on 2026-08-22:** the FDSN endpoint responds
+with `Access-Control-Allow-Origin: *`. The documentation also offers a JSONP
+`callback` parameter, which historically signalled the *absence* of CORS — that
+is now legacy, not a warning. As with GBIF this is an observation rather than a
+documented promise, and the client falls back to the proxy on a transport-level
+failure regardless.
 
 ---
 

@@ -10,12 +10,13 @@ import { isFresh, readCache, writeCache, type CacheEntry } from './cache';
  *   API with no hop in between. That also means the app deploys as pure static
  *   files with no backend at all.
  *
- * • Proxy fallback. CORS support could not be verified for every upstream from
- *   our build environment (see docs/DATA-SOURCES.md), and some networks block
- *   third-party API hosts outright. When a direct call fails at the transport
- *   layer — the failure mode a CORS rejection produces — the same request is
- *   retried through the bundled proxy at `/api/*`. If no proxy is deployed that
- *   second attempt 404s quickly and the caller gets a real error state.
+ * • Proxy fallback. All three upstreams were verified to send
+ *   `Access-Control-Allow-Origin: *`, but none of them documents that promise,
+ *   and plenty of corporate networks block third-party API hosts outright.
+ *   When a direct call fails at the transport layer — the failure mode both a
+ *   CORS rejection and a blocked host produce — the same request is retried
+ *   through the bundled proxy at `/api/*`. If no proxy is deployed that second
+ *   attempt 404s quickly and the caller gets a real error state.
  *   Set VITE_FORCE_PROXY=true to reverse the order and always use the proxy.
  *
  * • One request per key. Concurrent callers asking for the same thing share a

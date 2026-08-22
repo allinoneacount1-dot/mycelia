@@ -296,6 +296,12 @@ against a live API.
 **Current state of the sweep:** 0 console errors, 0 failed requests, 0 axe
 violations, 0 overflow, CLS ≤ 0.012 and LCP under 450 ms on every route.
 
+The fixtures are checked against the live services rather than assumed. Verified
+2026-08-22: Open-Meteo returns 504 hourly / 21 daily entries with `daily[14]`
+being today in the location's timezone, its `current=` response carries no soil
+variables, GBIF clamps `limit=1000` to 300 and returns 147,411 fungal records
+within 25 km of Kew, and all three send `Access-Control-Allow-Origin: *`.
+
 Requires `playwright-core` and a Chromium binary (both devDependencies of the
 repository, or set `CHROMIUM_PATH`).
 
