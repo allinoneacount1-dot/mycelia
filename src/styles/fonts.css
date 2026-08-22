@@ -1,0 +1,21 @@
+/* ============================================================================
+   TYPEFACES — self-hosted
+   ----------------------------------------------------------------------------
+   Served from our own origin rather than the Google Fonts CDN. That removes two
+   cross-origin handshakes and a render-blocking third-party stylesheet from the
+   critical path, keeps the app working on networks that block the CDN, sends
+   nothing to a third party, and lets the build fingerprint the files so they
+   cache immutably.
+   
+   Only the weight axis of each variable face is loaded. The optical-size and
+   WONK cuts of Fraunces are characterful but cost roughly 30 KB more, which is
+   not a trade worth making for text this size.
+   
+   Each package declares per-subset @font-face rules with unicode-range, so a
+   browser rendering Latin text fetches the Latin file and nothing else.
+   ========================================================================= */
+
+@import "@fontsource-variable/fraunces/wght.css";
+@import "@fontsource-variable/archivo/wght.css";
+@import "@fontsource/ibm-plex-mono/400.css";
+@import "@fontsource/ibm-plex-mono/500.css";

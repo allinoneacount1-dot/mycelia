@@ -1,0 +1,109 @@
+/* ============================================================================
+   MYCELIA — DESIGN TOKENS
+   ----------------------------------------------------------------------------
+   The palette is not arbitrary. It is sampled from the thing the product is
+   about:
+
+   • Ground / horizons  — hues follow the Munsell soil-colour families used in
+     soil survey (10YR / 7.5YR), which is why they run ochre-to-umber rather
+     than the blue-black that dark UIs default to.
+   • Lumin              — bioluminescent fungi (Panellus stipticus, Mycena
+     chlorophos) emit around 520–530 nm: a soft yellow-green, not neon. Held
+     desaturated on purpose so it reads as emission, not decoration.
+   • Water              — moisture is rendered cold against warm earth. The
+     warm/cool tension is the whole colour story; nothing else competes.
+   • Rust               — oxidation. Used only for alarm and decay states.
+
+   Every colour below earns its place in that story. There is no fifth accent.
+   ========================================================================= */
+
+@theme {
+  /* ---- Ground: warm near-blacks, never blue-black --------------------- */
+  --color-ground:        #0a0907;
+  --color-ground-1:      #100e0b;
+  --color-ground-2:      #17140f;
+  --color-ground-3:      #201c15;
+  --color-ground-4:      #2b251c;
+
+  /* ---- Structure ------------------------------------------------------ */
+  --color-line-faint:    #241f18;
+  --color-line:          #332c21;
+  --color-line-strong:   #4a4132;
+
+  /* ---- Ink: specimen-label paper, not pure white ----------------------
+     Every step is contrast-checked against the darkest surface (--color-ground)
+     AND against --color-ground-2, the lightest surface small text ever sits on.
+     The quiet end is deliberately not as quiet as it wants to be: the metadata
+     set in it is 10–11px, so it needs the full 4.5:1, not the large-text 3:1.
+       ink   16.2:1   ink-2  8.9:1   ink-3  6.0:1   ink-4  4.8:1   (on ground-2)
+     Anything below ink-4 is for rules and disabled states — never for text. */
+  --color-ink:           #ede7da;
+  --color-ink-2:         #bcb3a1;
+  --color-ink-3:         #9c9382;
+  --color-ink-4:         #8a8170;
+
+  /* ---- Soil horizons (O/A/B/C/R) -------------------------------------- */
+  --color-horizon-o:     #4a3826;
+  --color-horizon-a:     #6b4e31;
+  --color-horizon-b:     #8c5c2e;
+  --color-horizon-c:     #a08a6b;
+  --color-horizon-r:     #6e6960;
+
+  /* ---- Living ---------------------------------------------------------- */
+  --color-lumin:         #bfe08a;
+  --color-lumin-bright:  #d6f0a8;
+  --color-lumin-deep:    #7fa556;
+  --color-lumin-dim:     #55703a;
+
+  /* ---- Water / moisture ------------------------------------------------ */
+  --color-water:         #7fb0c4;
+  --color-water-deep:    #3f6274;
+  --color-water-dim:     #2a4250;
+
+  /* ---- Oxidation / alarm ----------------------------------------------- */
+  --color-rust:          #c8763a;
+  --color-alert:         #d4553d;
+
+  /* ---- Type families ---------------------------------------------------- */
+  --font-display: "Fraunces Variable", Georgia, "Times New Roman", serif;
+  --font-sans:    "Archivo Variable", ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  --font-mono:    "IBM Plex Mono", ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+
+  /* ---- Fluid type scale (360px → 1440px viewport) ----------------------- */
+  --text-3xs:  clamp(0.625rem,  0.604rem + 0.093vw, 0.6875rem);
+  --text-2xs:  clamp(0.6875rem, 0.667rem + 0.093vw, 0.75rem);
+  --text-xs:   clamp(0.75rem,   0.729rem + 0.093vw, 0.8125rem);
+  --text-sm:   clamp(0.8125rem, 0.792rem + 0.093vw, 0.875rem);
+  --text-base: clamp(0.9375rem, 0.917rem + 0.093vw, 1rem);
+  --text-md:   clamp(1rem,      0.958rem + 0.185vw, 1.125rem);
+  --text-lg:   clamp(1.125rem,  1.063rem + 0.278vw, 1.3125rem);
+  --text-xl:   clamp(1.3125rem, 1.208rem + 0.463vw, 1.625rem);
+  --text-2xl:  clamp(1.625rem,  1.458rem + 0.741vw, 2.125rem);
+  --text-3xl:  clamp(2rem,      1.708rem + 1.296vw, 2.875rem);
+  --text-4xl:  clamp(2.5rem,    2rem     + 2.222vw, 4rem);
+  --text-5xl:  clamp(3.25rem,   2.417rem + 3.704vw, 5.75rem);
+  --text-6xl:  clamp(4rem,      2.583rem + 6.296vw, 8.25rem);
+
+  /* ---- Rhythm ----------------------------------------------------------- */
+  --spacing-gutter: clamp(1rem, 0.6rem + 1.8vw, 2rem);
+  --spacing-bay:    clamp(2.5rem, 1.4rem + 4.8vw, 6rem);
+
+  /* ---- Motion: one easing family, three durations ----------------------- */
+  --ease-out:   cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-inout: cubic-bezier(0.65, 0, 0.35, 1);
+  --dur-1: 140ms;
+  --dur-2: 320ms;
+  --dur-3: 720ms;
+}
+
+/* Layout constants that are not Tailwind tokens. */
+:root {
+  --rail-w: 15.5rem;
+  --topbar-h: 3.5rem;
+  --measure: 68ch;
+  --focus-ring: 0 0 0 2px var(--color-ground), 0 0 0 4px var(--color-lumin);
+
+  /* Set to 0 by the reduced-motion guard and by the in-app motion toggle.
+     Every non-essential animation multiplies its duration by this. */
+  --motion: 1;
+}
